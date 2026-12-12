@@ -195,3 +195,20 @@
     margin-inline: auto;
   }
 }
+
+@media screen {
+  html[data-research-site^="paper"] nav.paper-resources {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin: 1rem auto 1.25rem;
+  }
+}
+@media screen and (max-width: 42rem) {
+  html[data-research-site^="paper"] nav.paper-resources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 23rem;
+  }
+}
