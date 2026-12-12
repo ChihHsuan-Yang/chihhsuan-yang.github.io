@@ -1,0 +1,182 @@
+/* Shared screen styles for the portfolio and its paper landing pages. */
+@media screen {
+  html[data-research-site] {
+    --research-display: Georgia, "Times New Roman", serif;
+    --research-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --research-ink: #202934;
+    --research-muted: #515d67;
+    --research-link: #245977;
+    --research-accent: #85374a;
+    --research-rule: #d9dfe2;
+    --research-button: #233c50;
+    --research-button-text: #fff;
+    --research-button-hover: #315974;
+    --research-h1: clamp(2.125rem, 1.7rem + 1.8vw, 3rem);
+    --research-h2: clamp(1.55rem, 1.38rem + .7vw, 1.875rem);
+    --research-h3: clamp(1.17rem, 1.1rem + .34vw, 1.375rem);
+    --research-body: clamp(1rem, .975rem + .125vw, 1.0625rem);
+    --ink: var(--research-ink);
+    --muted: var(--research-muted);
+    --blue: var(--research-link);
+    --link: var(--research-link);
+    --rule: var(--research-rule);
+    --line: var(--research-rule);
+  }
+
+  html[data-research-site] body {
+    color: var(--research-ink);
+    font: 400 var(--research-body)/1.65 var(--research-sans);
+  }
+
+  html[data-research-site] :is(main, header, .content-shell) :is(h1, h2, h3) {
+    color: var(--research-ink);
+    font-family: var(--research-display);
+    font-weight: 400;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+
+  html[data-research-site] :is(main, header, .content-shell) h1 {
+    font-size: var(--research-h1);
+    line-height: 1.13;
+  }
+
+  html[data-research-site] :is(main, .content-shell) h2 {
+    font-size: var(--research-h2);
+    line-height: 1.22;
+  }
+
+  html[data-research-site] :is(main, .content-shell) h3 {
+    font-size: var(--research-h3);
+    line-height: 1.3;
+  }
+
+  html[data-research-site] :is(a, button, summary):focus-visible {
+    outline: 3px solid var(--research-link);
+    outline-offset: 3px;
+  }
+
+  html[data-research-site="portfolio"] {
+    --accent: var(--research-accent);
+    --accent-dark: #682738;
+  }
+
+  html[data-research-site="portfolio"] .content-shell :is(.identity-copy p:not([class]), .page-header > p:not([class]), .research-entry-copy > p:not([class]), .agenda-grid p:not([class]), .work-description, .publication-summary, .team-area p, .team-initiative-copy p:not([class]), .team-contact p:not([class]), .home-team p:not([class]), .cv-note p, .cv-section-intro) {
+    font-family: var(--research-sans);
+    font-size: var(--research-body);
+    line-height: 1.65;
+  }
+
+  html[data-research-site="portfolio"] .content-shell :is(.author-list, .venue-line, .publication-contribution, .publication-status, .work-status, .agenda-paper, .research-entry-status, .cv-timeline p) {
+    color: var(--research-muted);
+    font-family: var(--research-sans);
+    font-size: .875rem;
+    line-height: 1.55;
+  }
+
+  html[data-research-site="portfolio"] .content-shell :is(.page-eyebrow, .research-era-label, .project-subtitle) {
+    color: var(--research-accent);
+    font: 650 .75rem/1.5 var(--research-sans);
+    letter-spacing: .075em;
+  }
+
+  html[data-research-site="portfolio"] :is(.identity-links, .resource-links, .page-profile-links, .section-jump-links) a {
+    color: var(--research-link);
+    font: 600 .875rem/1.5 var(--research-sans);
+  }
+
+  html[data-research-site="portfolio"] .agenda-grid > * { border-color: var(--research-rule); }
+  html[data-research-site="portfolio"] .section-link { color: var(--research-link); }
+
+  html[data-research-site^="paper"] :is(.subtitle, .sub) {
+    color: var(--research-muted);
+    font: 400 clamp(1.0625rem, 1rem + .35vw, 1.25rem)/1.45 var(--research-sans);
+  }
+
+  html[data-research-site^="paper"] .venue {
+    color: var(--research-accent);
+    font: 650 .75rem/1.5 var(--research-sans);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  html[data-research-site^="paper"] .authors { font: 400 .9375rem/1.75 var(--research-sans); }
+  html[data-research-site^="paper"] :is(.affiliations, .aff, .figure-note) {
+    color: var(--research-muted);
+    font: 400 .875rem/1.55 var(--research-sans);
+  }
+
+  html[data-research-site^="paper"] :is(.paper-title, .paper-name, .sub + p) {
+    font: 400 1.0625rem/1.5 var(--research-sans);
+  }
+
+  html[data-research-site^="paper"] :is(.reading, .question-intro) > p:not([class]) {
+    font: 400 var(--research-body)/1.65 var(--research-sans);
+  }
+
+  html[data-research-site^="paper"] a { color: var(--research-link); }
+  html[data-research-site^="paper"] .venue a { color: inherit; }
+  html[data-research-site^="paper"] .resources,
+  html[data-research-site^="paper"] .btns { gap: .55rem; }
+  html[data-research-site^="paper"] :is(.resource, .btn, .btn.alt),
+  html[data-research-site="portfolio"] .primary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--research-button);
+    color: var(--research-button-text);
+    font: 600 .9375rem/1.45 var(--research-sans);
+    text-decoration: none;
+  }
+
+  html[data-research-site^="paper"] :is(.resource, .btn, .btn.alt):hover,
+  html[data-research-site="portfolio"] .primary-link:hover { background: var(--research-button-hover); }
+
+  html[data-research-site="portfolio"] .cv-heading-row { flex-wrap: wrap; }
+
+  html[data-research-site="paper-adaptive"] header {
+    background: var(--bg);
+    text-align: center;
+  }
+
+  html[data-research-site="paper-adaptive"] header :is(.sub, .sub + p) {
+    max-width: 72ch;
+    margin-inline: auto;
+  }
+
+  html[data-research-site="paper-adaptive"] .btns { justify-content: center; }
+  html[data-research-site="paper-adaptive"] .aff ol {
+    display: inline-block;
+    text-align: start;
+  }
+
+  html[data-research-site="paper-adaptive"] {
+    --fg: var(--research-ink);
+    --accent: var(--research-link);
+    --accent-soft: #edf3f6;
+    --pill: #eff3f5;
+  }
+}
+
+/* The replay project already supports a dark system preference. */
+@media screen and (prefers-color-scheme: dark) {
+  html[data-research-site="paper-adaptive"]:not([data-theme="light"]) {
+    --research-ink: #eef2f5;
+    --research-muted: #b9c4cc;
+    --research-link: #9acbea;
+    --research-accent: #edb6c5;
+    --research-rule: #414d56;
+    --research-button: #b4d6eb;
+    --research-button-text: #172b39;
+    --research-button-hover: #d4e9f5;
+    --accent-soft: #23333f;
+    --pill: #23333f;
+  }
+}
